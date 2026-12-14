@@ -1,0 +1,22 @@
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# VS Code (keep shared settings only if needed)
+.vscode/*
+!.vscode/extensions.json
+
+# C / C++ build outputs
+*.o
+*.obj
+*.out
+*.exe
+*.elf
+*.hex
+*.bin
+build/
+
+# OS
+.DS_Store
+Thumbs.db
