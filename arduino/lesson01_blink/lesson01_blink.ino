@@ -37,6 +37,19 @@ void loop() {
 // Expected: the external LED blinks twice as fast as in Exercise 1.
 // ---------------------------------------------------------------------
 
+const int LED_PIN = 18;
+
+void setup() {
+    pinMode(LED_PIN, OUTPUT);
+}
+
+void loop() {
+    digitalWrite(LED_PIN, HIGH);
+    delay(500);
+    digitalWrite(LED_PIN, LOW);
+    delay(500);
+}
+
 
 // ---------------------------------------------------------------------
 // Exercise 3 - Blink pattern with a for loop
