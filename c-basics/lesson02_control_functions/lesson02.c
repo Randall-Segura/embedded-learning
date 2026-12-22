@@ -8,6 +8,9 @@
 
 // ---------------------------------------------------------------------
 // Function prototypes (Exercise 4 and Bonus) go HERE, above main.
+
+float to_fahrenheit(float celsius);
+bool is_hot(float celsius);
 // ---------------------------------------------------------------------
 
 
@@ -25,13 +28,13 @@ int main(void)
     // Temperature 31: Hot
     // -----------------------------------------------------------------
 
-    int temperature = 10;
+    int temperature = 31;
 
     if (temperature < 18){
         printf("Temperature %d: Cold\n",temperature);
     }
     else if (temperature >= 18 && temperature <= 27){
-        printf("Temperature %d: Ok\n",temperature);
+        printf("Temperature %d: OK\n",temperature);
     }
     else{
         printf("Temperature %d: Hot\n",temperature);
@@ -101,6 +104,12 @@ int main(void)
     // 35.0 C = 95.0 F | hot: 1
     // -----------------------------------------------------------------
 
+    
+
+    printf("%.1f C = %.1f F | hot: %d\n",25.0,to_fahrenheit(25.0), is_hot(25.0));
+    printf("%.1f C = %.1f F | hot: %d\n",35.0, to_fahrenheit(35.0), is_hot(35.0));
+
+
 
     // -----------------------------------------------------------------
     // Bonus - clamp (used a lot in embedded, e.g. PWM goes 0 to 255)
@@ -120,3 +129,14 @@ int main(void)
 // ---------------------------------------------------------------------
 // Function definitions (Exercise 4 and Bonus) go HERE, below main.
 // ---------------------------------------------------------------------
+
+float to_fahrenheit(float celsius){
+    float F = celsius * 9 / 5 + 32;
+    return F;
+}
+
+bool is_hot(float celsius){
+    float C = celsius;
+    
+    return C > 30;
+}
