@@ -1,0 +1,4 @@
+# PlatformIO build output and generated editor settings
+.pio/
+**/.vscode/*
+!**/.vscode/extensions.json
