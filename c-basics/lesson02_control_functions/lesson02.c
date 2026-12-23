@@ -11,6 +11,7 @@
 
 float to_fahrenheit(float celsius);
 bool is_hot(float celsius);
+int clamp(int value, int min, int max);
 // ---------------------------------------------------------------------
 
 
@@ -122,6 +123,10 @@ int main(void)
     // 255 0 128
     // -----------------------------------------------------------------
 
+    printf("%d %d %d\n",clamp(300,0,255), clamp(-5, 0, 255), clamp(128, 0, 255));
+
+
+
 
     return 0;
 }
@@ -139,4 +144,17 @@ bool is_hot(float celsius){
     float C = celsius;
     
     return C > 30;
+}
+
+
+int clamp(int value, int min, int max){
+    if (value < min){
+        return min;
+    }
+    else if (value > max){
+        return max;
+    }
+    else{
+        return value;
+    }
 }
