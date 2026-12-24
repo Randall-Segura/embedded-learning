@@ -9,6 +9,8 @@
 // ---------------------------------------------------------------------
 // Function prototypes go HERE, above main.
 void print_level(int percent);
+float to_celsius(float fahrenheit);
+bool is_freezing(float celsius);
 
 // ---------------------------------------------------------------------
 
@@ -93,6 +95,11 @@ int main(void)
     // you write 5 / 9 * (F - 32), and why?
     // -----------------------------------------------------------------
 
+    float fahrenheit_temp1 = 32;
+    float fahrenheit_temp2 = 77;
+    printf("%.1f F = %.1f C | freezing: %d\n",fahrenheit_temp1,to_celsius(fahrenheit_temp1),is_freezing(to_celsius(fahrenheit_temp1)));
+    printf("%.1f F = %.1f C | freezing: %d\n",fahrenheit_temp2,to_celsius(fahrenheit_temp2),is_freezing(to_celsius(fahrenheit_temp2)));
+
 
 
     // -----------------------------------------------------------------
@@ -137,4 +144,15 @@ void print_level(int percent){
     else{
         printf("Level %d: Full\n",percent);
     }
+}
+
+
+float to_celsius(float fahrenheit){
+    float Celsius = (fahrenheit - 32) * 5 / 9;
+    return Celsius;
+}
+
+
+bool is_freezing(float celsius){
+    return celsius <= 0;
 }
