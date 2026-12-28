@@ -11,6 +11,7 @@
 void print_level(int percent);
 float to_celsius(float fahrenheit);
 bool is_freezing(float celsius);
+int clamp(int value, int min, int max);
 
 // ---------------------------------------------------------------------
 
@@ -100,7 +101,8 @@ int main(void)
     printf("%.1f F = %.1f C | freezing: %d\n",fahrenheit_temp1,to_celsius(fahrenheit_temp1),is_freezing(to_celsius(fahrenheit_temp1)));
     printf("%.1f F = %.1f C | freezing: %d\n",fahrenheit_temp2,to_celsius(fahrenheit_temp2),is_freezing(to_celsius(fahrenheit_temp2)));
 
-
+    // It returns 0. Division and multiplication have the same precedence, so C
+    // goes left to right: 5 / 9 is integer division and gives 0, and 0 * 45 is 0.
 
     // -----------------------------------------------------------------
     // Review 5 - overflow and clamp
@@ -113,6 +115,13 @@ int main(void)
     // Question (answer in a comment): why is it 4 and not 260?
     // -----------------------------------------------------------------
 
+    unsigned char brightness = 250;
+    brightness = brightness + 10;
+    printf("Without clamp: %d\n",brightness);
+    printf("With clamp: %d\n",clamp(250+10,0,255));
+
+    // An unsigned char only holds 0 to 255. After 255 it wraps around to 0,
+    // so 250 + 10 ends up as 4. This is called overflow.
 
 
     // -----------------------------------------------------------------
@@ -155,4 +164,17 @@ float to_celsius(float fahrenheit){
 
 bool is_freezing(float celsius){
     return celsius <= 0;
+}
+
+
+int clamp(int value, int min, int max){
+    if (value <= min ){
+        return min;
+    }
+    else if (value >= max){
+        return max;
+    }
+    else{
+        return value;
+    }
 }
