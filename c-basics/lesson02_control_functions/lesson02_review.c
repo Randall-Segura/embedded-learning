@@ -135,6 +135,23 @@ int main(void)
     // 1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz
     // -----------------------------------------------------------------
 
+    for (int i = 1; i < 16; i++){
+        if (i % 3 == 0 && i % 5 == 0){
+            printf("FizzBuzz ");
+        }
+        else if ( i % 3 == 0){
+            printf("Fizz ");
+        }
+        else if (i % 5 == 0){
+            printf("Buzz ");
+        }
+        else{
+            printf("%d ",i);
+        }
+    }
+
+    printf("\n");
+
 
     return 0;
 }
